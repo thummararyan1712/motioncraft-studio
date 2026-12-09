@@ -180,3 +180,17 @@ test("previously empty effect categories have working tool actions",()=>{
  for(const category of ["Distortion/Warp","3D","Move/Transform","Repeat","Matte/Mask/Key","Opacity/Visibility","Text"])assert.ok(app.includes(category),category);
  assert.match(app,/localeCompare\(b\.label\)/);
 });
+
+test("parent transforms and anchor point controls are integrated into the editor",()=>{
+ assert.match(app,/composeTransform/);
+ assert.match(app,/Parent layer/);
+ assert.match(app,/Anchor X/);
+ assert.match(app,/Anchor Y/);
+ assert.match(app,/hasHiddenAncestor/);
+});
+test("vector path points can be selected and edited directly on the canvas",()=>{
+ assert.match(app,/pointDrag/);
+ assert.match(app,/selected\.points\.forEach/);
+ assert.match(app,/pointDrag\.layer\.points\[pointDrag\.index\]/);
+ assert.match(app,/ctx\.arc\(x,y,7/);
+});
