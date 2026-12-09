@@ -55,7 +55,7 @@ Projects are saved as JSON with the .motioncraft.json extension. Imported images
 
 ## Honest project status
 
-MotionCraft Studio is an early-stage prototype, not a replacement for a mature desktop compositor. Masks, advanced effects, collaboration, a graph editor, a render queue and a guaranteed MP4 encoder are not implemented yet. Audio layers and basic synchronized playback are available; audio-inclusive video export still needs broader browser testing. Undo/redo, draggable keyframe retiming and embedded image data in project saves are implemented, but need broader browser/device testing. See ROADMAP.md.
+MotionCraft Studio is an early-stage prototype, not a replacement for a mature desktop compositor. Masks, advanced effects, collaboration, a graph editor, a render queue and a guaranteed MP4 encoder are not implemented yet. Audio layers and basic playback synchronization are available. Audio is not yet included in rendered video exports. Undo/redo, draggable keyframe retiming and embedded image data in project saves are implemented, but need broader browser/device testing. See ROADMAP.md.
 
 ## Contributing
 
