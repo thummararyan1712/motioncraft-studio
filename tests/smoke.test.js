@@ -20,7 +20,7 @@ test("the editor exposes the core composition, layer, timeline and export contro
 
 test("the project format and portable media save path are present", () => {
   assert.match(app, /format:"motioncraft-project"/);
-  assert.match(app, /version:2/);
+  assert.match(app, /version:3/);
   assert.match(app, /imageToDataURL/);
 });
 
