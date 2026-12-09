@@ -1,0 +1,6 @@
+/** Versioned project schema helpers; media bytes remain external to the core model. */
+export const PROJECT_FORMAT="motioncraft-project";
+export const PROJECT_VERSION=3;
+export function createProject(data={}){return {format:PROJECT_FORMAT,version:PROJECT_VERSION,name:data.name||"Untitled composition",settings:{width:1920,height:1080,fpsNumerator:30,fpsDenominator:1,durationFrames:300,background:"#171923",...(data.settings||{})},assets:Array.isArray(data.assets)?data.assets:[],compositions:Array.isArray(data.compositions)?data.compositions:[],layers:Array.isArray(data.layers)?data.layers:[],markers:Array.isArray(data.markers)?data.markers:[]};}
+export function validateProject(data){if(!data||data.format!==PROJECT_FORMAT||!Array.isArray(data.layers))throw new Error("Invalid MotionCraft project");if(data.layers.length>5000)throw new Error("Project exceeds the 5,000 layer safety limit");if(data.version>PROJECT_VERSION)throw new Error("This project was created by a newer MotionCraft version");return true;}
+export function migrateProject(data){validateProject(data);if(data.version>=PROJECT_VERSION)return createProject(data);return createProject({...data,settings:{...(data.settings||{}),durationFrames:Math.round((Number(data.duration)||10)*(Number(data.fps)||30))}});}
