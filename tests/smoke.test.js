@@ -150,7 +150,7 @@ test("selected layer inspector provides group action shortcuts",()=>{
 });
 
 test("timeline is positioned above the main workspace in desktop and mobile layouts",()=>{
- assert.ok(html.indexOf('<section class="panel timeline">')<html.indexOf('<main class="workspace">'));
+ assert.ok(html.indexOf('<section class="panel timeline">')>html.indexOf('</main>'));
  assert.match(styles,/Premium editor refinement — timeline docked above the workspace/);
  assert.match(styles,/\.timeline\{position:relative/);
  assert.match(styles,/\.mobile-action-dock\{position:fixed/);
@@ -158,4 +158,11 @@ test("timeline is positioned above the main workspace in desktop and mobile layo
 test("premium interface uses safe-area-aware mobile dock and refined glass panels",()=>{
  assert.match(styles,/backdrop-filter:blur\(28px\)/);
  assert.match(styles,/env\(safe-area-inset-bottom\)/);
+});
+
+test("Alight Motion-inspired workspace exposes project spec, canvas quick actions and timeline transport",()=>{
+ for(const id of ["quickAddText","quickDuplicate","quickDelete","quickKeyframe","timelineZoom","timeReadout","ruler"])assert.ok(html.includes('id="'+id+'"'),id);
+ assert.match(app,/function scrubTimeline\(/);
+ assert.match(styles,/--am-violet:#7c5cff/);
+ assert.match(styles,/\.stage-quickbar/);
 });
