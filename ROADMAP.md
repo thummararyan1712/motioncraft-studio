@@ -26,7 +26,8 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 
 ## Production workflow
 - [x] Basic audio layers and playback synchronization
-- [ ] Audio waveform display\n- [x] Per-clip start time and trim-in/trim-out controls
+- [ ] Audio waveform display
+- [x] Per-clip start time and trim-in/trim-out controls
 - [x] Include audio tracks in browser MediaRecorder exports
 - [ ] Render queue with progress, cancel and recovery
 - [ ] Export presets and quality controls
