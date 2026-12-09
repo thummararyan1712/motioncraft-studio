@@ -146,7 +146,7 @@ test("selected layer inspector provides group action shortcuts",()=>{
  assert.match(app,/Color & Fill/);
  assert.match(app,/Blending & Opacity/);
  assert.match(app,/Move & Transform/);
- assert.match(app,/AMZ Tools/);
+ assert.match(app,/Motion Tools/);\n assert.match(app,/Layer Settings/);
 });
 
 test("timeline is positioned above the main workspace in desktop and mobile layouts",()=>{
@@ -165,4 +165,17 @@ test("Alight Motion-inspired workspace exposes project spec, canvas quick action
  assert.match(app,/function scrubTimeline\(/);
  assert.match(styles,/--am-violet:#7c5cff/);
  assert.match(styles,/\.stage-quickbar/);
+});
+
+test("freehand and vector dock entries create real canvas path tools",()=>{
+ assert.match(app,/drawingMode="freehand"/);
+ assert.match(app,/drawingMode="vector"/);
+ assert.match(app,/function finishPath\(/);
+ assert.match(app,/type==="path"/);
+ assert.match(app,/pointercancel/);
+});
+test("previously empty effect categories have working tool actions",()=>{
+ assert.match(app,/function runCategoryTool\(/);
+ for(const category of ["Distortion/Warp","3D","Move/Transform","Repeat","Matte/Mask/Key","Opacity/Visibility","Text"])assert.ok(app.includes(category),category);
+ assert.match(app,/localeCompare\(b\.label\)/);
 });
