@@ -15,7 +15,7 @@ MotionCraft Studio is an independent open-source experiment built around a simpl
 - Drag keyframes along the timeline to retime them.
 - Undo and redo for layer, property and timeline edits.
 - Directly drag layers in the composition preview.
-- Save and reopen portable .motioncraft.json project files, including embedded image data.
+- Save and reopen portable .motioncraft.json project files with embedded image and audio data.
 - Export a still frame as PNG.
 - Record a video through the browser MediaRecorder API.
 
