@@ -17,7 +17,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install Playwright browser test runtime\n        run: npm install --no-save playwright\n      - name: Install Chromium\n        run: npx playwright install --with-deps chromium\n      - name: Check JavaScript syntax
+      - name: Install Playwright browser test runtime
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check JavaScript syntax
         run: node --check app.js
       - name: Run editor smoke tests
         run: node --test
