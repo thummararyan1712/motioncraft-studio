@@ -38,7 +38,7 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [ ] Audio waveform display
 - [x] Per-clip start time and trim-in/trim-out controls
 - [x] Include audio tracks in browser MediaRecorder exports
-- [ ] Render queue with progress, cancel and recovery
+- [x] Cancellable frame-by-frame video render queue with progress and cancel control (browser MediaRecorder output; crash recovery remains planned)
 - [ ] Export presets and quality controls
 - [ ] Automated browser tests and performance benchmarks
 - [x] Fix timeline playhead positioning by anchoring it to the timeline inner canvas
