@@ -83,7 +83,7 @@ test("timeline playhead has a positioned inner container to prevent preview line
 
 test("text preset click starts a visible preview and the service worker refreshes stale app assets", () => {
   assert.match(app, /function applyTextPreset\(name\)[\s\S]*?S\.time=0[\s\S]*?play\(\)/);
-  assert.match(app, /lastFrame=performance\.now\(\)/);
+  assert.match(app, /exportQueue\.run\(/);
   const worker = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
   assert.match(worker, /motioncraft-shell-v3/);
   assert.match(worker, /const isAppAsset=/);
