@@ -8,12 +8,12 @@ const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 
 test("every statically queried editor element exists in the HTML", () => {
   const ids = [...app.matchAll(/\$\("#([A-Za-z][A-Za-z0-9_-]*)"\)/g)].map(m => m[1]);
-  const missing = [...new Set(ids)].filter(id => !new RegExp(`\\bid=["']${id}["']`).test(html));
+  const missing = [...new Set(ids)].filter(id => !new RegExp(`\\bbid=["']${id}["']`.replace("bbid", "bid")).test(html));
   assert.deepEqual(missing, []);
 });
 
 test("the editor exposes the core composition, layer, timeline and export controls", () => {
-  for (const id of ["stage", "layersList", "inspectorContent", "trackRows", "addKeyBtn", "undoBtn", "redoBtn", "saveBtn", "loadBtn", "pngBtn", "videoBtn"]) {
+  for (const id of ["stage", "layersList", "inspectorContent", "trackRows", "addKeyBtn", "undoBtn", "redoBtn", "saveBtn", "loadBtn", "pngBtn", "videoBtn", "audioInput"]) {
     assert.match(html, new RegExp(`\\bid=["']${id}["']`), `missing #${id}`);
   }
 });
@@ -24,7 +24,19 @@ test("the project format and portable media save path are present", () => {
   assert.match(app, /imageToDataURL/);
 });
 
-test("audio import and audio-layer playback support are present", () => {\n  assert.match(html, /id="audioInput"/);\n  assert.match(app, /function addAudio\\(/);\n  assert.match(app, /function syncAudio\\(/);\n  assert.match(app, /selectField\\("Easing"/);\n});\n\ntest("the starter project is valid and uses the supported project format", () => {\n  const starter = JSON.parse(readFileSync(new URL("../examples/kinetic-title.motioncraft.json", import.meta.url), "utf8"));\n  assert.equal(starter.format, "motioncraft-project");\n  assert.ok(starter.layers.length >= 3);\n});\n\ntest("the timeline supports draggable keyframes and history controls", () => {
+test("audio import, playback synchronization and easing controls exist", () => {
+  assert.match(app, /function addAudio\(/);
+  assert.match(app, /function syncAudio\(/);
+  assert.match(app, /selectField\("Easing"/);
+});
+
+test("the starter project is valid and uses the supported project format", () => {
+  const starter = JSON.parse(readFileSync(new URL("../examples/kinetic-title.motioncraft.json", import.meta.url), "utf8"));
+  assert.equal(starter.format, "motioncraft-project");
+  assert.ok(starter.layers.length >= 3);
+});
+
+test("the timeline supports draggable keyframes and history controls", () => {
   assert.match(app, /keyDrag/);
   assert.match(app, /function undo\(/);
   assert.match(app, /function redo\(/);
