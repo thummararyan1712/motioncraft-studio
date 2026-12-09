@@ -89,3 +89,10 @@ test("text preset click starts a visible preview and the service worker refreshe
   assert.match(worker, /const isAppAsset=/);
   assert.match(worker, /fetch\(event\.request\)\.then/);
 });
+
+\ntest("Aryan branding and expanded motion/effect presets are present", () => {
+  assert.match(html, /Aryan’s/);
+  assert.match(html, /Created by Aryan/);
+  for (const preset of ["slide-left", "slide-right", "rise", "spin", "drift"]) assert.ok(app.includes(preset), `missing motion preset ${preset}`);
+  for (const preset of ["warm", "cool", "crisp", "noir", "retro", "vivid", "teal-orange", "fade-film"]) assert.ok(html.includes(`data-effect-preset="${preset}"`), `missing effect look ${preset}`);
+});
