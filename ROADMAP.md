@@ -10,9 +10,9 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [x] JSON project save/open
 - [x] PNG still export
 - [x] Browser-native video recording when supported
-- [ ] Select and drag individual keyframes to retime them
-- [ ] Undo and redo history
-- [ ] Portable project bundles with embedded image assets
+- [x] Select and drag individual keyframes to retime them
+- [x] Undo and redo history
+- [x] Embed image data in saved JSON project files
 - [ ] Better text wrapping and font loading controls
 
 ## Motion and compositing
