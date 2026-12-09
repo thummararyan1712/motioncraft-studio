@@ -41,6 +41,10 @@ There is no build step and no package installation.
 
 Some mobile browsers restrict canvas recording, memory use or file downloads. Large source images may also exceed the memory available on lower-end devices.
 
+## Starter project
+
+Open `examples/kinetic-title.motioncraft.json` with the **Open** button to explore an editable multi-layer composition with staggered title and accent animations.
+
 ## Project files
 
 Projects are saved as JSON with the .motioncraft.json extension. Imported images are embedded as PNG data and imported audio is stored as data URLs, making saved project files portable. Keep in mind that large media files create large project files and may use significant browser memory.
