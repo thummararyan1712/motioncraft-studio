@@ -21,6 +21,14 @@ MotionCraft Studio is an independent open-source experiment built around a simpl
 
 The editor asks the browser which recording formats it supports. It exports MP4 only when the browser exposes a compatible MP4 MediaRecorder codec; otherwise it exports WebM. Video export is therefore browser- and device-dependent. A recent desktop Chrome or Edge browser is recommended for the most predictable experience. This project does not bundle a software MP4 encoder.
 
+## Publish with GitHub Pages
+
+A deployment workflow is included at `.github/workflows/pages.yml`. In the repository, open **Settings → Pages**, set the build and deployment source to **GitHub Actions**, then push to `main` or run the Pages workflow manually from the Actions tab. The first deployment may take a few minutes. GitHub Pages must be enabled by a repository administrator.
+
+## Install as an app
+
+When served over HTTPS, MotionCraft Studio provides a web app manifest and an offline app shell. Use your browser's install or Add to Home Screen command. The editor remains browser-local; this does not sync projects between devices.
+
 ## Run locally
 
 There is no build step and no package installation.
