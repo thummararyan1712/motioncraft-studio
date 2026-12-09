@@ -1,42 +1,11 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d12">
-  <meta name="description" content="An experimental browser-based motion graphics editor.">
-  <title>MotionCraft Studio</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101116"><meta name="description" content="A browser-first motion graphics workspace."><title>MotionCraft Studio</title><link rel="stylesheet" href="styles.css"></head>
 <body>
-<header class="topbar">
-  <a class="brand" href="#"><span class="brand-mark">M</span> MotionCraft <span class="muted">Studio</span></a>
-  <div class="top-actions"><span id="status" role="status">Ready</span><button id="exportBtn" class="primary">Export PNG</button></div>
-</header>
+<header class="topbar"><a class="brand" href="#"><b class="mark">M</b> motioncraft <span>studio</span></a><input id="projectName" aria-label="Project name" value="Untitled composition"><div class="actions"><button id="saveBtn">Save</button><button id="loadBtn">Open</button><input id="projectInput" type="file" accept=".json" hidden><button id="pngBtn">PNG frame</button><button id="videoBtn" class="primary">Export video</button></div></header>
 <main class="workspace">
-  <aside class="panel tools">
-    <h2>Tools</h2>
-    <button id="addText">＋ Add text</button>
-    <label class="upload">＋ Add image<input id="imageInput" type="file" accept="image/*" hidden></label>
-    <p class="hint">Select a layer to edit it on the canvas.</p>
-    <h2>Layers</h2><ul id="layers" class="layers"><li class="empty">No layers yet</li></ul>
-  </aside>
-  <section class="stage-area">
-    <div class="stage-head"><span>Preview</span><span>960 × 540 · 16:9</span></div>
-    <div class="stage-wrap"><canvas id="stage" width="960" height="540" aria-label="Motion preview"></canvas></div>
-    <div class="transport">
-      <button id="playBtn">▶ Play</button><button id="stopBtn">■ Stop</button>
-      <span id="timeLabel">00:00.00</span><input id="scrubber" type="range" min="0" max="10" step=".01" value="0" aria-label="Timeline position">
-    </div>
-  </section>
-  <aside class="panel inspector"><h2>Inspector</h2><div id="inspectorBody" class="hint">Select a layer to edit its properties.</div></aside>
+<aside class="panel sidebar"><h2>TOOLS</h2><div class="tools"><button id="addText">T <small>Text</small></button><label>▧ <small>Image<input id="imageInput" type="file" accept="image/*" hidden></small></label><button id="addRect">□ <small>Rectangle</small></button><button id="addCircle">○ <small>Circle</small></button></div><div class="heading">Layers <span id="layerCount">0</span></div><div id="layersList" class="layers"><p class="muted">Your layers will appear here.</p></div><p id="statusText" class="status">Ready</p></aside>
+<section class="editor"><div class="toolbar"><b>Composition preview</b><span>1920 × 1080 · 16:9</span></div><div class="stage-wrap"><canvas id="stage" width="1920" height="1080"></canvas><div id="stageEmpty" class="empty"><b>Your next idea starts here.</b><small>Add text, an image or a shape to begin.</small></div></div><div class="transport"><button id="toStartBtn">|◀</button><button id="playBtn" class="primary">▶</button><button id="toEndBtn">▶|</button><span id="timeReadout">00:00.00</span><label>Duration <input id="durationInput" type="number" min="1" max="120" value="10"> s</label><label>FPS <select id="fpsSelect"><option>24</option><option selected>30</option><option>60</option></select></label></div></section>
+<aside class="panel inspector"><h2>PROPERTIES <span id="selectedType">—</span></h2><div id="inspectorContent" class="muted">Select a layer to edit its properties.</div><div class="inspector-actions" id="layerActions" hidden><button id="duplicateBtn">Duplicate</button><button id="deleteBtn">Delete</button></div></aside>
 </main>
-<section class="timeline panel">
-  <div class="timeline-title"><h2>Timeline</h2><span>10-second composition</span></div>
-  <div class="ruler"><span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span><span>10s</span></div>
-  <div id="tracks"><div class="empty">Add a layer to see its keyframes.</div></div>
-</section>
-<footer>MotionCraft Studio · Experimental open-source prototype</footer>
-<script src="app.js"></script>
-</body>
-</html>
+<section class="panel timeline"><div class="timeline-head"><b>Timeline</b><div><button id="addKeyBtn">◆ Add keyframe</button><button id="deleteKeyBtn">− Remove keyframe</button><button id="zoomOut">−</button><button id="zoomIn">＋</button></div></div><div class="timeline-scroll" id="timelineScroll"><div id="timelineInner"><div class="ruler" id="ruler"></div><div class="playhead" id="playhead"></div><div id="trackRows"></div></div></div><div class="timeline-foot"><span>Move the playhead, adjust a property, then add a keyframe.</span><span id="keyframeCount">0 keyframes</span></div></section>
+<footer>MotionCraft Studio · Independent open-source experiment · Projects stay in your browser</footer><div id="toast" role="status"></div><script src="app.js"></script></body></html>

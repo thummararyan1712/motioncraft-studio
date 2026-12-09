@@ -1,52 +1,56 @@
 # MotionCraft Studio
 
-MotionCraft Studio is an early-stage, browser-based motion graphics editor prototype. It provides a canvas preview, text and image layers, a simple timeline, and editable position keyframes.
+A small, browser-first motion graphics workspace for making animated compositions.
 
-> **Project status:** Experimental prototype. It currently exports a PNG of the current preview frame. Video/MP4 rendering, audio, project saving, and a production-grade timeline are not implemented yet.
+MotionCraft Studio is an independent open-source experiment built around a simple idea: make a useful motion-design canvas that opens in a browser, keeps project files in the user's hands, and does not require a heavyweight desktop install.
 
-## Features
+## Current features
 
-- Canvas-based 16:9 composition preview (960 × 540).
-- Add text layers and upload image layers.
-- Select layers and edit basic properties.
-- Animate layer position with built-in sample keyframes.
-- Add position keyframes at the playhead.
-- Play, stop, and scrub a 10-second composition.
-- Export the current preview frame as a PNG.
-- Responsive layout for desktop and mobile screens.
+- 1920 × 1080 composition preview.
+- Text, image, rectangle and ellipse layers.
+- Multiple layers with visibility, selection, duplication and deletion.
+- Position, scale, rotation and opacity keyframes.
+- Linear interpolation with ease-in, ease-out and ease-in-out easing support in the animation engine.
+- Timeline playhead, playback, duration and frame-rate controls.
+- Directly drag layers in the composition preview.
+- Save and reopen editable .motioncraft.json project files.
+- Export a still frame as PNG.
+- Record a video through the browser MediaRecorder API.
+
+## Video export compatibility
+
+The editor asks the browser which recording formats it supports. It exports MP4 only when the browser exposes a compatible MP4 MediaRecorder codec; otherwise it exports WebM. Video export is therefore browser- and device-dependent. A recent desktop Chrome or Edge browser is recommended for the most predictable experience. This project does not bundle a software MP4 encoder.
 
 ## Run locally
 
-No build tools or dependencies are required.
+There is no build step and no package installation.
 
 1. Clone or download this repository.
-2. Open `index.html` in a modern browser.
-3. For local development, you may also serve the folder with any static HTTP server.
+2. Open index.html in a modern browser.
+3. For best results, serve the folder from localhost or HTTPS and use a current desktop Chrome or Edge browser.
 
-## Current limitations
+Some mobile browsers restrict canvas recording, memory use or file downloads. Large source images may also exceed the memory available on lower-end devices.
 
-- PNG export only; there is no MP4/video export yet.
-- Keyframes currently animate position only.
-- Projects are not persisted between page reloads.
-- Audio, multiple compositions, undo/redo, and advanced easing are not implemented.
+## Project files
 
-## Roadmap
+Projects are saved as JSON with the .motioncraft.json extension. The current prototype stores imported images as browser object URLs. This means a project that contains images is not yet a fully portable archive: keep the original browser session and source images available. Embedding media in portable project bundles is on the roadmap.
 
-- [ ] Save and load projects as JSON.
-- [ ] Add opacity, scale, and rotation keyframes.
-- [ ] Add easing controls and keyframe editing.
-- [ ] Implement video rendering/export.
-- [ ] Add audio tracks and synchronization.
-- [ ] Improve accessibility and automated tests.
+## Shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| Space | Play / pause |
+| Ctrl/Cmd + S | Save project |
+| Delete | Delete selected layer |
+
+## Honest project status
+
+MotionCraft Studio is an early-stage prototype, not a replacement for a mature desktop compositor. Audio tracks, undo/redo, portable embedded-media packages, draggable keyframe retiming, masks, effects, collaboration and a guaranteed MP4 encoder are not implemented yet. See ROADMAP.md.
 
 ## Contributing
 
-Contributions and constructive feedback are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Report bugs and feature ideas through GitHub Issues.
+Bug reports, thoughtful feature requests, documentation improvements and code contributions are welcome. Please include the browser/device used and clear reproduction steps. Read CONTRIBUTING.md before opening a pull request.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
-
-## Maintainer
-
-Created and maintained by [thummararyan1712](https://github.com/thummararyan1712).
+MIT. See LICENSE.
