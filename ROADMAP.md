@@ -18,12 +18,12 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 
 ## Motion and compositing
 - [x] Per-keyframe easing selection (linear, ease-in, ease-out, ease-in-out)
-- [ ] Graph editor
+- [x] Graph editor value-curve preview (tangent manipulation remains planned)
 - [x] Text motion presets: fade, slide-up, slide-left, slide-right, rise, pop, bounce, zoom, rotate-in, spin, drift and typewriter
 - [x] Playback speed-ramp modes: accelerate, decelerate, speed-up cut and slow motion
 - [ ] Anchor point controls
-- [ ] Masks and clipping paths
-- [ ] More blend modes with consistent cross-browser output
+- [x] Basic rectangular and elliptical alpha clipping masks (feather and subtract compositing remain planned)
+- [x] Canvas-supported blend mode selection and normalization (browser support varies)
 - [x] Per-layer effects stack: blur, brightness, contrast, saturation, grayscale, sepia, hue and shadow
 - [x] 14 one-click color/style looks: cinematic, dream, mono, vintage, neon, soft glow, warm, cool, crisp, noir, retro, vivid, teal/orange and faded film
 - [x] Glassmorphism shape presets (frosted, neon and pill)
@@ -33,7 +33,7 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [x] Save and reapply up to 60 custom effect/CC looks in the browser
 - [x] Text animation scope controls for whole block, line, word and letter, with adjustable stagger and strength
 
-## Production workflow
+## Modular engine systems\n- [x] Safe allow-listed expression evaluator with math, interpolation and vector helpers\n- [x] Cubic Bezier graph sampling and keyframe ease/reverse utilities\n- [x] 2D parent transform composition and basic perspective projection helpers\n- [x] CPU ImageData effects: exposure, levels, posterize, threshold, tint and vignette (module-level; renderer integration planned)\n- [x] Cancellable render queue scheduler (renderer/output integration planned)\n\n## Production workflow
 - [x] Basic audio layers and playback synchronization
 - [ ] Audio waveform display
 - [x] Per-clip start time and trim-in/trim-out controls
