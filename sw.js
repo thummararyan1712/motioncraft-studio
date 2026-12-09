@@ -1,5 +1,5 @@
-const CACHE="motioncraft-shell-v3";
-const CORE=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/favicon.svg"];
+const CACHE="motioncraft-shell-v4";
+const CORE=["./","./index.html","./styles.css","./app.js","./manifest.webmanifest","./assets/favicon.svg","./engine/interpolation.js","./engine/time.js","./engine/expression.js","./engine/compositing.js","./engine/graph.js","./engine/transform.js","./engine/pixel-effects.js","./engine/render-queue.js"];
 self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("motioncraft-shell-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",event=>{
