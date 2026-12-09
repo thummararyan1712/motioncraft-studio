@@ -194,3 +194,11 @@ test("vector path points can be selected and edited directly on the canvas",()=>
  assert.match(app,/pointDrag\.layer\.points\[pointDrag\.index\]/);
  assert.match(app,/ctx\.arc\(x,y,7/);
 });
+
+test("mask inspector exposes additive intersect subtract and disabled modes",()=>{
+ assert.match(app,/Add \/ Union/);
+ assert.match(app,/Intersect/);
+ assert.match(app,/Subtract/);
+ assert.match(app,/Disabled/);
+ assert.match(app,/ctx\.clip\("evenodd"\)/);
+});
