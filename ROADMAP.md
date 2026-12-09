@@ -27,8 +27,11 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [x] Per-layer effects stack: blur, brightness, contrast, saturation, grayscale, sepia, hue and shadow
 - [x] 14 one-click color/style looks: cinematic, dream, mono, vintage, neon, soft glow, warm, cool, crisp, noir, retro, vivid, teal/orange and faded film
 - [x] Glassmorphism shape presets (frosted, neon and pill)
-- [ ] Advanced effects stack with masks, keyframed parameters and GPU acceleration\n- [ ] Node-based custom effect/transition graph and keyframed effect parameters
-- [x] Searchable library of 480 procedural visual-effect variations, 120 color-correction looks and 120 motion/transition variations (built from supported Canvas filters and motion primitives)\n- [x] Save and reapply up to 60 custom effect/CC looks in the browser\n- [x] Text animation scope controls for whole block, line, word and letter, with adjustable stagger and strength
+- [ ] Advanced effects stack with masks, keyframed parameters and GPU acceleration
+- [ ] Node-based custom effect/transition graph and keyframed effect parameters
+- [x] Searchable library of 480 procedural visual-effect variations, 120 color-correction looks and 120 motion/transition variations (built from supported Canvas filters and motion primitives)
+- [x] Save and reapply up to 60 custom effect/CC looks in the browser
+- [x] Text animation scope controls for whole block, line, word and letter, with adjustable stagger and strength
 
 ## Production workflow
 - [x] Basic audio layers and playback synchronization
