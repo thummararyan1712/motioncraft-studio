@@ -131,3 +131,20 @@ test("users can save and reapply custom effect looks", () => {
   assert.match(app, /motioncraft-custom-looks/);
   assert.match(app, /renderCustomLooks/);
 });
+
+test("After Motion-inspired effect browser exposes usage shelves and effect categories",()=>{
+ for(const id of ["effectBrowser","effectBrowserSearch","featuredEffects","effectCategoryGrid","effectResults","effectStackList","openEffectBrowser"])assert.ok(html.includes(id)||app.includes(id),id);
+ for(const category of ["Color & Light","Drawing & Edge","Blur","Distortion/Warp","Procedural","3D","Move/Transform","Repeat","Matte/Mask/Key","Opacity/Visibility","Text","Other"])assert.ok(html.includes(category),category);
+ assert.match(app,/function addStackPreset\(/);
+ assert.match(app,/function renderEffectStack\(/);
+});
+test("mobile add dock contains Shape Media Audio Object Template Freehand Vector and Text entry points",()=>{
+ for(const tab of ["shape","media","audio","element","template","freehand","vector","text"])assert.ok(html.includes('data-add-tab="'+tab+'"'));
+ assert.match(app,/function openAddDrawer\(/);
+});
+test("selected layer inspector provides group action shortcuts",()=>{
+ assert.match(app,/Color & Fill/);
+ assert.match(app,/Blending & Opacity/);
+ assert.match(app,/Move & Transform/);
+ assert.match(app,/AMZ Tools/);
+});
