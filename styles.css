@@ -173,3 +173,54 @@ footer{padding:6px 14px 12px;color:#777e91}
  footer{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Alight Motion-inspired compact editing workspace */
+:root{--am-bg:#121316;--am-panel:#1a1c22;--am-card:#252832;--am-border:#343743;--am-violet:#7c5cff;--am-lilac:#9b7bff;--am-text:#f3f3f7;--am-muted:#969aa8}
+body{background:var(--am-bg);color:var(--am-text);font-size:13px}
+.topbar{height:58px;gap:13px;background:#17191e;border-bottom:1px solid var(--am-border)}
+.project-spec{white-space:nowrap;font:11px/1.2 system-ui;color:#c3b7ff;background:#28243a;border:1px solid #51447b;border-radius:6px;padding:5px 8px;font-variant-numeric:tabular-nums}
+.actions button,button{border-radius:7px;border-color:var(--am-border);background:var(--am-card)}
+.primary{background:var(--am-violet)!important;border-color:var(--am-violet)!important;box-shadow:0 0 18px #7c5cff44}
+.workspace{height:clamp(390px,calc(100dvh - 410px),900px);min-height:390px;grid-template-columns:210px minmax(280px,1fr) 250px;gap:9px;padding:9px}
+.panel,.editor,.timeline{background:var(--am-panel);border:1px solid var(--am-border);border-radius:9px;box-shadow:none}
+.toolbar{height:39px;background:#1a1c22}
+.stage-wrap{background-color:#121316;background-image:linear-gradient(45deg,#1b1d23 25%,transparent 25%),linear-gradient(-45deg,#1b1d23 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#1b1d23 75%),linear-gradient(-45deg,transparent 75%,#1b1d23 75%);background-size:18px 18px;background-position:0 0,0 9px,9px -9px,-9px 0}
+canvas{box-shadow:0 10px 28px #0009,0 0 0 1px #ffffff1a}
+.stage-quickbar{position:absolute;z-index:4;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:5px;background:#1a1c22eF;border:1px solid #ffffff20;border-radius:9px;box-shadow:0 5px 20px #0008;backdrop-filter:blur(14px)}
+.stage-quickbar button{font-size:10px;padding:6px 9px;white-space:nowrap}
+.stage-quickbar button:hover{background:#342b55;border-color:var(--am-violet)}
+.timeline{margin:0 9px 10px;padding:9px 11px 10px;background:#1a1c22;border-radius:9px}
+.timeline-head{margin-bottom:7px}.timeline-head>b{font-size:12px;letter-spacing:.3px}
+.timeline-transport{height:38px;border:0;border-top:1px solid #ffffff0d;border-bottom:1px solid #ffffff0d;margin-bottom:6px;padding:3px 2px;gap:6px}
+.timeline-transport button{padding:4px 9px;font-size:11px}
+.timeline-transport #timeReadout{font-variant-numeric:tabular-nums;color:#e5e1ff;background:#29243d;border:1px solid #51447b;border-radius:5px;padding:4px 7px}
+.timeline-transport label{margin-left:6px}
+.timeline-zoom{display:flex;align-items:center;gap:9px;color:var(--am-muted);font-size:10px;padding:0 2px 7px}
+.timeline-zoom input{accent-color:var(--am-violet);width:120px}
+.timeline-scroll{max-height:160px;overflow:auto}
+#timelineInner{min-width:560px}
+.ruler{position:relative;cursor:crosshair;color:#9fa3b1;border-color:#ffffff18;font-variant-numeric:tabular-nums}
+.track{height:32px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#ffffff0b calc(10% - 1px),#ffffff0b 10%);border-bottom:1px solid #ffffff0c}
+.track-label{font-size:10px;color:#e0e0e8;background:#1a1c22d9;padding:2px 5px;border-radius:3px}
+.key{background:var(--am-violet);border-color:#c8bcff;box-shadow:0 0 7px #7c5cff66}
+.playhead{background:#9b7bff;box-shadow:0 0 7px #9b7bff}
+.layer{background:#252832;border-radius:5px}.layer.active{outline:1px solid var(--am-violet);background:#302a46}
+.tools button,.tools label{background:#252832;border-color:#393d49;border-radius:7px}
+.inspector input,.inspector select{background:#252832;border-color:#393d49;border-radius:6px}
+.property-section{border-color:#343743}
+@media(max-width:950px){.workspace{height:auto;min-height:0}.editor{min-height:390px}}
+@media(max-width:620px){
+ .topbar{height:auto;min-height:54px;gap:6px}.project-spec{display:none}
+ .workspace{padding:7px;gap:7px}
+ .editor{min-height:340px}
+ .stage-wrap{min-height:clamp(210px,38vh,360px)}
+ .stage-quickbar{top:7px;gap:3px;padding:4px;max-width:calc(100% - 14px)}
+ .stage-quickbar button{font-size:9px;padding:5px 6px}
+ .timeline{margin:8px 7px 10px;padding:8px}
+ .timeline-transport{height:auto;min-height:39px;flex-wrap:wrap}
+ .timeline-transport label{display:none}
+ .timeline-zoom{padding-bottom:6px}
+ .timeline-zoom input{width:100px}
+ .timeline-scroll{max-height:145px}
+}
