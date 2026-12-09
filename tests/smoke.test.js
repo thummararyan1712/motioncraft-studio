@@ -85,7 +85,7 @@ test("text preset click starts a visible preview and the service worker refreshe
   assert.match(app, /function applyTextPreset\(name\)[\s\S]*?S\.time=0[\s\S]*?play\(\)/);
   assert.match(app, /exportQueue\.run\(/);
   const worker = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(worker, /motioncraft-shell-v3/);
+  assert.match(worker, /motioncraft-shell-v4/);
   assert.match(worker, /const isAppAsset=/);
   assert.match(worker, /fetch\(event\.request\)\.then/);
 });
@@ -236,4 +236,9 @@ test("audio imports decode waveform peaks and render them on timeline tracks",()
  assert.match(app,/k\.waveform=Array\.from/);
  assert.match(app,/className="audio-waveform"/);
  assert.match(styles,/\.audio-waveform/);
+});
+
+test("offline shell precaches all modular editor engine dependencies",()=>{
+ const worker=readFileSync(new URL("../sw.js",import.meta.url),"utf8");
+ for(const file of ["interpolation.js","time.js","expression.js","compositing.js","graph.js","transform.js","pixel-effects.js","render-queue.js"])assert.ok(worker.includes(file),file);
 });
