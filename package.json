@@ -1,0 +1,13 @@
+{
+  "name": "motioncraft-studio",
+  "version": "0.2.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "check": "node --check app.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
