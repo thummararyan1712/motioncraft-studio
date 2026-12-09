@@ -32,7 +32,14 @@ test("audio import, playback synchronization and easing controls exist", () => {
   assert.match(app, /graph\.gain\.connect\(destination\)/);
 });
 
-test("text layout exposes wrapping, line height and font family controls", () => {\n  assert.match(app, /function textLines\\(/);\n  assert.match(app, /wrapWidth/);\n  assert.match(app, /lineHeight/);\n  assert.match(app, /selectField\\("Font"/);\n});\n\ntest("the starter project is valid and uses the supported project format", () => {
+test("text layout exposes wrapping, line height and font family controls", () => {
+  assert.match(app, /function textLines\(/);
+  assert.match(app, /wrapWidth/);
+  assert.match(app, /lineHeight/);
+  assert.match(app, /selectField\("Font"/);
+});
+
+test("the starter project is valid and uses the supported project format", () => {
   const starter = JSON.parse(readFileSync(new URL("../examples/kinetic-title.motioncraft.json", import.meta.url), "utf8"));
   assert.equal(starter.format, "motioncraft-project");
   assert.ok(starter.layers.length >= 3);
