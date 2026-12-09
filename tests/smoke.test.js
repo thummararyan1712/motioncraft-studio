@@ -202,3 +202,11 @@ test("mask inspector exposes additive intersect subtract and disabled modes",()=
  assert.match(app,/Disabled/);
  assert.match(app,/ctx\.clip\("evenodd"\)/);
 });
+
+test("CPU pixel effects are available in the live per-layer renderer",()=>{
+ assert.match(app,/applyPixelEffect\(pixels,effect\)/);
+ assert.match(app,/CPU PIXEL EFFECTS/);
+ assert.match(app,/function addPixelEffect\(/);
+ assert.match(app,/posterize/);
+ assert.match(app,/vignette/);
+});
