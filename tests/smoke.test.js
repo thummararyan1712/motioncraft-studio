@@ -146,7 +146,8 @@ test("selected layer inspector provides group action shortcuts",()=>{
  assert.match(app,/Color & Fill/);
  assert.match(app,/Blending & Opacity/);
  assert.match(app,/Move & Transform/);
- assert.match(app,/Motion Tools/);\n assert.match(app,/Layer Settings/);
+ assert.match(app,/Motion Tools/);
+ assert.match(app,/Layer Settings/);
 });
 
 test("timeline is positioned above the main workspace in desktop and mobile layouts",()=>{
