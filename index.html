@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="An experimental browser-based motion graphics editor.">
+  <title>MotionCraft Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">M</span> MotionCraft <span class="muted">Studio</span></a>
+  <div class="top-actions"><span id="status" role="status">Ready</span><button id="exportBtn" class="primary">Export PNG</button></div>
+</header>
+<main class="workspace">
+  <aside class="panel tools">
+    <h2>Tools</h2>
+    <button id="addText">＋ Add text</button>
+    <label class="upload">＋ Add image<input id="imageInput" type="file" accept="image/*" hidden></label>
+    <p class="hint">Select a layer to edit it on the canvas.</p>
+    <h2>Layers</h2><ul id="layers" class="layers"><li class="empty">No layers yet</li></ul>
+  </aside>
+  <section class="stage-area">
+    <div class="stage-head"><span>Preview</span><span>960 × 540 · 16:9</span></div>
+    <div class="stage-wrap"><canvas id="stage" width="960" height="540" aria-label="Motion preview"></canvas></div>
+    <div class="transport">
+      <button id="playBtn">▶ Play</button><button id="stopBtn">■ Stop</button>
+      <span id="timeLabel">00:00.00</span><input id="scrubber" type="range" min="0" max="10" step=".01" value="0" aria-label="Timeline position">
+    </div>
+  </section>
+  <aside class="panel inspector"><h2>Inspector</h2><div id="inspectorBody" class="hint">Select a layer to edit its properties.</div></aside>
+</main>
+<section class="timeline panel">
+  <div class="timeline-title"><h2>Timeline</h2><span>10-second composition</span></div>
+  <div class="ruler"><span>0s</span><span>2s</span><span>4s</span><span>6s</span><span>8s</span><span>10s</span></div>
+  <div id="tracks"><div class="empty">Add a layer to see its keyframes.</div></div>
+</section>
+<footer>MotionCraft Studio · Experimental open-source prototype</footer>
+<script src="app.js"></script>
+</body>
+</html>
