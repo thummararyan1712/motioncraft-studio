@@ -1,0 +1,174 @@
+{
+  "format": "motioncraft-project",
+  "version": 2,
+  "name": "Kinetic Title — Starter",
+  "duration": 5,
+  "fps": 30,
+  "layers": [
+    {
+      "id": "background",
+      "type": "rect",
+      "name": "Backdrop",
+      "visible": true,
+      "blend": "source-over",
+      "shape": "rect",
+      "width": 1920,
+      "height": 1080,
+      "fill": "#11131d",
+      "stroke": "#11131d",
+      "strokeWidth": 0,
+      "radius": 0,
+      "keys": [
+        {
+          "t": 0,
+          "x": 960,
+          "y": 540,
+          "sx": 1,
+          "sy": 1,
+          "rotation": 0,
+          "opacity": 1
+        },
+        {
+          "t": 5,
+          "x": 960,
+          "y": 540,
+          "sx": 1,
+          "sy": 1,
+          "rotation": 0,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "id": "accent",
+      "type": "ellipse",
+      "name": "Accent ring",
+      "visible": true,
+      "blend": "screen",
+      "shape": "ellipse",
+      "width": 720,
+      "height": 720,
+      "fill": "#5145a8",
+      "stroke": "#b7a9ff",
+      "strokeWidth": 8,
+      "radius": 0,
+      "keys": [
+        {
+          "t": 0,
+          "x": 1450,
+          "y": 540,
+          "sx": 0.35,
+          "sy": 0.35,
+          "rotation": -25,
+          "opacity": 0,
+          "ease": "ease-out"
+        },
+        {
+          "t": 1.1,
+          "x": 1450,
+          "y": 540,
+          "sx": 1,
+          "sy": 1,
+          "rotation": 0,
+          "opacity": 0.9,
+          "ease": "ease-out"
+        },
+        {
+          "t": 5,
+          "x": 1450,
+          "y": 540,
+          "sx": 1.1,
+          "sy": 1.1,
+          "rotation": 20,
+          "opacity": 0.2
+        }
+      ]
+    },
+    {
+      "id": "headline",
+      "type": "text",
+      "name": "Headline",
+      "visible": true,
+      "blend": "source-over",
+      "text": "MAKE IT\nMOVE.",
+      "fontSize": 176,
+      "fontWeight": "800",
+      "font": "Arial",
+      "color": "#ffffff",
+      "align": "left",
+      "keys": [
+        {
+          "t": 0,
+          "x": 740,
+          "y": 510,
+          "sx": 0.75,
+          "sy": 0.75,
+          "rotation": 0,
+          "opacity": 0,
+          "ease": "ease-out"
+        },
+        {
+          "t": 0.8,
+          "x": 740,
+          "y": 510,
+          "sx": 1,
+          "sy": 1,
+          "rotation": 0,
+          "opacity": 1,
+          "ease": "ease-out"
+        },
+        {
+          "t": 5,
+          "x": 740,
+          "y": 510,
+          "sx": 1,
+          "sy": 1,
+          "rotation": 0,
+          "opacity": 1
+        }
+      ]
+    },
+    {
+      "id": "caption",
+      "type": "text",
+      "name": "Caption",
+      "visible": true,
+      "blend": "source-over",
+      "text": "A MOTION DESIGN STUDY  /  001",
+      "fontSize": 30,
+      "fontWeight": "600",
+      "font": "Arial",
+      "color": "#b9b3d7",
+      "align": "left",
+      "keys": [
+        {
+          "t": 0,
+          "x": 745,
+          "y": 760,
+          "sx": 1,
+          "sy": 1,
+          "rotation": 0,
+          "opacity": 0
+        },
+        {
+          "t": 1.4,
+          "x": 745,
+          "y": 760,
+          "sx": 1,
+          "sy": 1,
+          "rotation": 0,
+          "opacity": 1
+        },
+        {
+          "t": 5,
+          "x": 745,
+          "y": 760,
+          "sx": 1,
+          "sy": 1,
+          "rotation": 0,
+          "opacity": 1
+        }
+      ]
+    }
+  ]
+}
