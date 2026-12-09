@@ -26,7 +26,7 @@ test("the project format and portable media save path are present", () => {
 
 test("audio import, playback synchronization and easing controls exist", () => {
   assert.match(app, /function addAudio\(/);
-  assert.match(app, /function syncAudio\(/);
+  assert.match(app, /function syncAudio\(/);\n  assert.match(app, /createMediaStreamDestination/);\n  assert.match(app, /graph.gain.connect\(destination\)/);
   assert.match(app, /selectField\("Easing"/);
 });
 
