@@ -117,7 +117,7 @@ test("expanded effect, color-correction and transition galleries exceed 500 pres
   assert.match(app, /CC_CATALOG=/);
   assert.match(app, /EFFECT_CATALOG=/);
   assert.match(app, /MOTION_CATALOG=/);
-  assert.match(app, /720\+ PRESETS/);
+  assert.match(html, /720\+ PRESETS/);
 });
 test("text animation supports whole block, line, word and letter scopes with custom stagger", () => {
   assert.match(app, /animationScope/);
