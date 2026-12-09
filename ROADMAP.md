@@ -23,7 +23,8 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [ ] Effects stack and color adjustments
 
 ## Production workflow
-- [ ] Audio tracks and timeline synchronization
+- [x] Basic audio layers and playback synchronization
+- [ ] Audio waveform display and per-clip trim controls
 - [ ] Render queue with progress, cancel and recovery
 - [ ] Export presets and quality controls
 - [ ] Automated browser tests and performance benchmarks
