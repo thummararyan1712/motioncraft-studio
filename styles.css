@@ -224,3 +224,14 @@ canvas{box-shadow:0 10px 28px #0009,0 0 0 1px #ffffff1a}
  .timeline-zoom input{width:100px}
  .timeline-scroll{max-height:145px}
 }
+
+/* Advanced engine controls */
+.advanced-panel{margin:12px 0;padding:11px;border:1px solid #343646;border-radius:12px;background:rgba(13,15,22,.68)}
+.advanced-panel summary{cursor:pointer;font-size:10px;font-weight:800;letter-spacing:.08em;color:#c9c0ff;margin-bottom:10px}
+.advanced-panel label{display:grid;gap:5px;margin:8px 0;color:#aeb2c3;font-size:11px}
+.advanced-panel select,.advanced-panel textarea{width:100%;min-width:0;padding:9px;border-radius:8px;background:#171923;color:#f3f0ff;border:1px solid #39394b}
+.advanced-panel textarea{font:11px/1.5 ui-monospace,monospace;resize:vertical}
+.advanced-panel button{margin:4px 3px 4px 0;padding:7px 9px;font-size:10px}
+.advanced-panel small{display:block;color:#8e91a3;font-size:10px;line-height:1.5;margin-top:7px}
+.advanced-buttons{display:flex;flex-wrap:wrap}
+#graphCanvas{display:block;width:100%;height:auto;border:1px solid #343646;border-radius:8px;background:#11131a}
