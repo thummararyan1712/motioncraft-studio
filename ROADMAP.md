@@ -13,7 +13,7 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [x] Select and drag individual keyframes to retime them
 - [x] Undo and redo history
 - [x] Embed image and audio data in saved JSON project files
-- [ ] Better text wrapping and font loading controls
+- [x] Automatic text wrapping, adjustable wrap width and line height\n- [x] Font family, weight, size and color controls (system fonts; custom font uploads are not included)
 
 ## Motion and compositing
 - [x] Per-keyframe easing selection (linear, ease-in, ease-out, ease-in-out)
