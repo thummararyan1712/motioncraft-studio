@@ -24,7 +24,7 @@ test("the project format and portable media save path are present", () => {
   assert.match(app, /imageToDataURL/);
 });
 
-test("audio import and audio-layer playback support are present", () => {\n  assert.match(html, /id="audioInput"/);\n  assert.match(app, /function addAudio\\(/);\n  assert.match(app, /function syncAudio\\(/);\n  assert.match(app, /selectField\\("Easing"/);\n});\n\ntest("the timeline supports draggable keyframes and history controls", () => {
+test("audio import and audio-layer playback support are present", () => {\n  assert.match(html, /id="audioInput"/);\n  assert.match(app, /function addAudio\\(/);\n  assert.match(app, /function syncAudio\\(/);\n  assert.match(app, /selectField\\("Easing"/);\n});\n\ntest("the starter project is valid and uses the supported project format", () => {\n  const starter = JSON.parse(readFileSync(new URL("../examples/kinetic-title.motioncraft.json", import.meta.url), "utf8"));\n  assert.equal(starter.format, "motioncraft-project");\n  assert.ok(starter.layers.length >= 3);\n});\n\ntest("the timeline supports draggable keyframes and history controls", () => {
   assert.match(app, /keyDrag/);
   assert.match(app, /function undo\(/);
   assert.match(app, /function redo\(/);
