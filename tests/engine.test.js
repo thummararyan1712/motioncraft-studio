@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {secondsToFrame,frameToSeconds,formatTimecode,quantizeTime} from "../engine/time.js";
+import {evaluateKeyframes} from "../engine/interpolation.js";
+import {FrameCache} from "../engine/frame-cache.js";
+import {createProject,migrateProject,PROJECT_VERSION} from "../engine/project-format.js";
+test("rational frame conversion remains deterministic",()=>{assert.equal(secondsToFrame(1,30),30);assert.equal(frameToSeconds(48,24),2);assert.equal(quantizeTime(1.011,30),1);assert.equal(formatTimecode(91,30),"00:00:03:01");});
+test("keyframe evaluator supports scalar and vector values",()=>{const keys=[{t:0,x:0,position:[0,10]},{t:10,x:100,position:[20,30]}];const v=evaluateKeyframes(keys,5,{x:0});assert.equal(v.x,50);assert.deepEqual(v.position,[10,20]);});
+test("hold interpolation preserves the first value until next key",()=>{assert.equal(evaluateKeyframes([{t:0,x:4,ease:"hold"},{t:10,x:9}],8).x,4);});
+test("frame cache evicts least recently used entries",()=>{const c=new FrameCache(2);c.set("a",1);c.set("b",2);c.get("a");c.set("c",3);assert.equal(c.get("b"),undefined);assert.equal(c.get("a"),1);});
+test("project schema creates and migrates legacy documents",()=>{const p=createProject({layers:[{id:"x"}]});assert.equal(p.version,PROJECT_VERSION);const old=migrateProject({format:"motioncraft-project",version:2,duration:5,fps:30,layers:[]});assert.equal(old.settings.durationFrames,150);});
