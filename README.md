@@ -11,9 +11,9 @@ MotionCraft Studio is an independent open-source experiment built around a simpl
 - Multiple layers with visibility, selection, duplication and deletion.
 - Position, scale, rotation and opacity keyframes.
 - Linear interpolation with ease-in, ease-out and ease-in-out easing support in the animation engine.
-- Timeline playhead, playback, duration and frame-rate controls.
+- Timeline playhead, playback, duration and frame-rate controls.\n- Drag keyframes along the timeline to retime them.\n- Undo and redo for layer, property and timeline edits.
 - Directly drag layers in the composition preview.
-- Save and reopen editable .motioncraft.json project files.
+- Save and reopen portable .motioncraft.json project files, including embedded image data.
 - Export a still frame as PNG.
 - Record a video through the browser MediaRecorder API.
 
@@ -45,7 +45,7 @@ Projects are saved as JSON with the .motioncraft.json extension. The current pro
 
 ## Honest project status
 
-MotionCraft Studio is an early-stage prototype, not a replacement for a mature desktop compositor. Audio tracks, undo/redo, portable embedded-media packages, draggable keyframe retiming, masks, effects, collaboration and a guaranteed MP4 encoder are not implemented yet. See ROADMAP.md.
+MotionCraft Studio is an early-stage prototype, not a replacement for a mature desktop compositor. Audio tracks, masks, advanced effects, collaboration, a graph editor, a render queue and a guaranteed MP4 encoder are not implemented yet. Undo/redo, draggable keyframe retiming and embedded image data in project saves are implemented, but need broader browser/device testing. See ROADMAP.md.
 
 ## Contributing
 
