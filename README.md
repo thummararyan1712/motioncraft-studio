@@ -1,4 +1,4 @@
-# MotionCraft Studio
+# MotionCraft Studio\n\n**Created by Aryan.**
 
 A small, browser-first motion graphics workspace for making animated compositions.
 
@@ -8,9 +8,9 @@ MotionCraft Studio is an independent open-source experiment built around a simpl
 
 - 1920 × 1080 composition preview.
 - Text layers with automatic wrapping, adjustable line height, font family, weight, size and color; image, rectangle, ellipse and audio layers.
-- Text animation presets: fade, slide-up, pop, bounce, zoom, rotate-in and typewriter.
+- Text animation presets: fade, slide-up, slide-left, slide-right, rise, pop, bounce, zoom, rotate-in, spin, drift and typewriter.
 - Glassmorphism shape presets: frosted glass, neon glass and glass pill.
-- Per-layer visual effects: blur, brightness, contrast, saturation, grayscale, sepia, hue rotation and shadow.
+- Per-layer visual effects: blur, brightness, contrast, saturation, grayscale, sepia, hue rotation and shadow, plus 14 one-click color/style looks.
 - Playback speed-ramp modes: accelerate, decelerate, speed-up cut and slow motion.
 - Multiple layers with visibility, selection, duplication and deletion.
 - Position, scale, rotation and opacity keyframes.
