@@ -11,7 +11,9 @@ MotionCraft Studio is an independent open-source experiment built around a simpl
 - Multiple layers with visibility, selection, duplication and deletion.
 - Position, scale, rotation and opacity keyframes.
 - Linear interpolation with ease-in, ease-out and ease-in-out easing support in the animation engine.
-- Timeline playhead, playback, duration and frame-rate controls.\n- Drag keyframes along the timeline to retime them.\n- Undo and redo for layer, property and timeline edits.
+- Timeline playhead, playback, duration and frame-rate controls.
+- Drag keyframes along the timeline to retime them.
+- Undo and redo for layer, property and timeline edits.
 - Directly drag layers in the composition preview.
 - Save and reopen portable .motioncraft.json project files, including embedded image data.
 - Export a still frame as PNG.
@@ -41,7 +43,7 @@ Some mobile browsers restrict canvas recording, memory use or file downloads. La
 
 ## Project files
 
-Projects are saved as JSON with the .motioncraft.json extension. The current prototype stores imported images as browser object URLs. This means a project that contains images is not yet a fully portable archive: keep the original browser session and source images available. Embedding media in portable project bundles is on the roadmap.
+Projects are saved as JSON with the .motioncraft.json extension. Imported images are embedded as PNG data and imported audio is stored as data URLs, making saved project files portable. Keep in mind that large media files create large project files and may use significant browser memory.
 
 ## Shortcuts
 
@@ -53,7 +55,7 @@ Projects are saved as JSON with the .motioncraft.json extension. The current pro
 
 ## Honest project status
 
-MotionCraft Studio is an early-stage prototype, not a replacement for a mature desktop compositor. Audio tracks, masks, advanced effects, collaboration, a graph editor, a render queue and a guaranteed MP4 encoder are not implemented yet. Undo/redo, draggable keyframe retiming and embedded image data in project saves are implemented, but need broader browser/device testing. See ROADMAP.md.
+MotionCraft Studio is an early-stage prototype, not a replacement for a mature desktop compositor. Masks, advanced effects, collaboration, a graph editor, a render queue and a guaranteed MP4 encoder are not implemented yet. Audio layers and basic synchronized playback are available; audio-inclusive video export still needs broader browser testing. Undo/redo, draggable keyframe retiming and embedded image data in project saves are implemented, but need broader browser/device testing. See ROADMAP.md.
 
 ## Contributing
 
