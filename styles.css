@@ -30,3 +30,13 @@ button:hover,.tools label:hover,.tools button:hover{transform:translateY(-1px);b
 @media(min-width:951px){.sidebar{max-height:calc(100vh - 95px);overflow:auto}.preset-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.preset-browser{padding:8px}.preset-catalog{grid-template-columns:repeat(3,minmax(0,1fr));max-height:230px}.catalog-chip{font-size:8px!important;padding:7px 3px!important}.topbar,.panel,.editor,.timeline{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Expanded preset studio: Alight Motion-inspired mobile gallery + desktop dock layout */
+.preset-category{padding:9px;border:1px solid rgba(195,185,255,.11);border-radius:12px;background:rgba(8,10,18,.2)}
+.preset-category .heading{margin:2px 0 9px;font-size:10px;letter-spacing:.45px;text-transform:uppercase}
+.preset-catalog{grid-template-columns:repeat(2,minmax(0,1fr));max-height:290px;gap:7px}
+.catalog-chip{min-height:36px;border:1px solid rgba(193,178,255,.17)!important;border-radius:10px!important;background:linear-gradient(145deg,rgba(116,94,190,.25),rgba(35,37,53,.72))!important;text-align:left;padding:8px 9px!important;font-size:10px!important}
+.catalog-chip:active{transform:scale(.97);background:rgba(129,105,220,.42)!important}
+.save-look-btn{width:100%;margin:8px 0;border-color:#9e8aff!important;color:#d9d0ff!important;background:rgba(119,95,206,.17)!important}
+@media(min-width:951px){.workspace{grid-template-columns:255px minmax(360px,1fr) 285px;gap:12px}.sidebar{max-height:calc(100vh - 94px)}.inspector{max-height:calc(100vh - 94px)}.preset-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.editor{min-height:480px}.timeline{min-height:155px}}
+@media(max-width:620px){.workspace{gap:10px}.sidebar{padding:12px}.preset-library{display:block}.preset-browser{padding:9px}.preset-category{margin-top:10px}.preset-catalog{grid-template-columns:repeat(2,minmax(0,1fr));max-height:260px}.catalog-chip{min-height:40px;font-size:10px!important}.tools{grid-template-columns:repeat(5,minmax(0,1fr))}.tools button,.tools label{height:52px}.inspector #inspectorContent{display:block}.property-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{border-radius:14px}.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(22px)}}
