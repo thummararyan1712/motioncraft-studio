@@ -233,7 +233,7 @@ test("video export uses the cancellable render queue and exposes progress contro
 
 test("audio imports decode waveform peaks and render them on timeline tracks",()=>{
  assert.match(app,/decodeAudioData\(data\)/);
- assert.match(app,/k\.waveform=Array\.from/);
+ assert.match(app,/k\.waveform=analyzeStereo/);
  assert.match(app,/className="audio-waveform"/);
  assert.match(styles,/\.audio-waveform/);
 });
