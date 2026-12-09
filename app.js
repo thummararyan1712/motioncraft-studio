@@ -118,6 +118,17 @@ const desktopModeBtn=$("#desktopModeBtn"),mobileModeBtn=$("#mobileModeBtn"),prev
 function setPreviewMode(mode){const mobile=mode==="mobile";document.body.classList.toggle("preview-mobile",mobile);document.body.classList.toggle("preview-desktop",!mobile);desktopModeBtn.classList.toggle("mode-active",!mobile);mobileModeBtn.classList.toggle("mode-active",mobile);desktopModeBtn.setAttribute("aria-pressed",String(!mobile));mobileModeBtn.setAttribute("aria-pressed",String(mobile));previewModeLabel.textContent=mobile?"Mobile workspace":"Desktop workspace";requestAnimationFrame(()=>{draw();});}
 desktopModeBtn.onclick=()=>setPreviewMode("desktop");mobileModeBtn.onclick=()=>setPreviewMode("mobile");
 setPreviewMode(window.matchMedia("(max-width: 620px)").matches?"mobile":"desktop");
+
+// Alight Motion-inspired quick actions and timeline controls.
+$("#quickAddText").onclick=addText;
+$("#quickDuplicate").onclick=duplicate;
+$("#quickDelete").onclick=removeLayer;
+$("#quickKeyframe").onclick=addKey;
+const zoomControl=$("#timelineZoom");
+if(zoomControl){zoomControl.value=String(S.zoom||1);zoomControl.addEventListener("input",()=>{S.zoom=Number(zoomControl.value);$("#timelineInner").style.minWidth=(560*S.zoom)+"px";});}
+function scrubTimeline(e){const rect=$("#timelineInner").getBoundingClientRect();const x=clamp(e.clientX-rect.left,0,rect.width);setTime((x/rect.width)*S.duration);}
+$("#ruler").addEventListener("pointerdown",e=>{scrubTimeline(e);$("#ruler").setPointerCapture(e.pointerId);});
+$("#ruler").addEventListener("pointermove",e=>{if(e.buttons) scrubTimeline(e);});
 renderPresetCatalog();renderCustomLooks();bindPresetButtons();render();setTime(0);
 document.querySelectorAll("[data-add-tab]").forEach(b=>b.onclick=()=>openAddDrawer(b.dataset.addTab));$("#closeAddDrawer").onclick=()=>$("#addDrawer").hidden=true;
 $("#openEffectBrowser").onclick=openEffectBrowser;$("#closeEffectBrowser").onclick=closeEffectBrowser;$("#effectBrowser").addEventListener("click",e=>{if(e.target.id==="effectBrowser")closeEffectBrowser();});$("#effectBrowserSearch").addEventListener("input",()=>renderEffectBrowser("all"));document.querySelectorAll("[data-effect-category]").forEach(b=>b.onclick=()=>renderEffectBrowser("all",b.dataset.effectCategory));document.querySelectorAll("[data-effect-filter]").forEach(b=>b.onclick=()=>renderEffectBrowser(b.dataset.effectFilter));$("#effectFavoritesOnly").onclick=()=>renderEffectBrowser("favorite");$("#effectSearchToggle").onclick=()=>$("#effectBrowserSearch").focus();$("#effectSortBtn").onclick=()=>{const root=$("#effectResults");root.classList.toggle("effect-alpha");toast(root.classList.contains("effect-alpha")?"Alphabetical sort":"Default sort");};
