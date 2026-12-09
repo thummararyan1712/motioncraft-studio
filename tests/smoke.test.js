@@ -24,7 +24,7 @@ test("the project format and portable media save path are present", () => {
   assert.match(app, /imageToDataURL/);
 });
 
-test("the timeline supports draggable keyframes and history controls", () => {
+test("audio import and audio-layer playback support are present", () => {\n  assert.match(html, /id="audioInput"/);\n  assert.match(app, /function addAudio\\(/);\n  assert.match(app, /function syncAudio\\(/);\n});\n\ntest("the timeline supports draggable keyframes and history controls", () => {
   assert.match(app, /keyDrag/);
   assert.match(app, /function undo\(/);
   assert.match(app, /function redo\(/);
