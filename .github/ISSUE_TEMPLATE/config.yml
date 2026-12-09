@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the documentation
+    url: https://github.com/thummararyan1712/motioncraft-studio#readme
+    about: Check the setup notes and current limitations before opening an issue.
+  - name: Review the roadmap
+    url: https://github.com/thummararyan1712/motioncraft-studio/blob/main/ROADMAP.md
+    about: See what is implemented and what is still planned.
