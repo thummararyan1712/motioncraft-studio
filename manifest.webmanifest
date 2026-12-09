@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "MotionCraft Studio",
+  "short_name": "MotionCraft",
+  "description": "A browser-first motion graphics editor.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101116",
+  "theme_color": "#101116",
+  "orientation": "any",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
