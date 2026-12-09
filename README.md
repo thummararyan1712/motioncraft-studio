@@ -25,7 +25,7 @@ The editor asks the browser which recording formats it supports. It exports MP4 
 
 ## Publish with GitHub Pages
 
-A manual deployment workflow is included at `.github/workflows/pages.yml`. First open **Settings → Pages** and enable GitHub Pages with **GitHub Actions** as the build and deployment source. Then open **Actions → Deploy to GitHub Pages → Run workflow**. The workflow is manual so ordinary code pushes do not create failed deployment runs when Pages has not yet been enabled. The first deployment may take a few minutes.
+The deployment workflow is included at `.github/workflows/pages.yml`. First open **Settings → Pages** and enable GitHub Pages with **GitHub Actions** as the build and deployment source. Then open **Actions → Deploy to GitHub Pages → Run workflow** to deploy manually. After Pages is enabled, changes to the site's HTML, CSS, JavaScript, assets or deployment workflow on `main` will also trigger deployment automatically. The workflow's build and artifact-upload steps can succeed before Pages is enabled, but the deploy step will fail until the Pages setting is configured. The first successful deployment may take a few minutes.
 
 ## Install as an app
 
