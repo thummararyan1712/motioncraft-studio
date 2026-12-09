@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const app = readFileSync(new URL("../app.js", import.meta.url), "utf8");
+const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+
+test("every statically queried editor element exists in the HTML", () => {
+  const ids = [...app.matchAll(/\$\("#([A-Za-z][A-Za-z0-9_-]*)"\)/g)].map(m => m[1]);
+  const missing = [...new Set(ids)].filter(id => !new RegExp(`\\bid=["']${id}["']`).test(html));
+  assert.deepEqual(missing, []);
+});
+
+test("the editor exposes the core composition, layer, timeline and export controls", () => {
+  for (const id of ["stage", "layersList", "inspectorContent", "trackRows", "addKeyBtn", "undoBtn", "redoBtn", "saveBtn", "loadBtn", "pngBtn", "videoBtn"]) {
+    assert.match(html, new RegExp(`\\bid=["']${id}["']`), `missing #${id}`);
+  }
+});
+
+test("the project format and portable media save path are present", () => {
+  assert.match(app, /format:"motioncraft-project"/);
+  assert.match(app, /version:2/);
+  assert.match(app, /imageToDataURL/);
+});
+
+test("the timeline supports draggable keyframes and history controls", () => {
+  assert.match(app, /keyDrag/);
+  assert.match(app, /function undo\(/);
+  assert.match(app, /function redo\(/);
+});
+
+test("responsive breakpoints are defined", () => {
+  assert.match(styles, /@media\(max-width:950px\)/);
+  assert.match(styles, /@media\(max-width:620px\)/);
+});
