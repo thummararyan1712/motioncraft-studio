@@ -42,6 +42,8 @@ test("the timeline supports draggable keyframes and history controls", () => {
   assert.match(app, /keyDrag/);
   assert.match(app, /function undo\(/);
   assert.match(app, /function redo\(/);
+  assert.match(app, /vis\.onclick=e=>\{e\.stopPropagation\(\);checkpoint\(\);l\.visible=!l\.visible/);
+  assert.match(app, /v=>\{checkpoint\(\);ensureKey\(l\)\.ease=v/);
 });
 
 test("PWA manifest and offline worker are linked", () => {
