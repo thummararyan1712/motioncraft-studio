@@ -40,3 +40,39 @@ button:hover,.tools label:hover,.tools button:hover{transform:translateY(-1px);b
 .save-look-btn{width:100%;margin:8px 0;border-color:#9e8aff!important;color:#d9d0ff!important;background:rgba(119,95,206,.17)!important}
 @media(min-width:951px){.workspace{grid-template-columns:255px minmax(360px,1fr) 285px;gap:12px}.sidebar{max-height:calc(100vh - 94px)}.inspector{max-height:calc(100vh - 94px)}.preset-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.editor{min-height:480px}.timeline{min-height:155px}}
 @media(max-width:620px){.workspace{gap:10px}.sidebar{padding:12px}.preset-library{display:block}.preset-browser{padding:9px}.preset-category{margin-top:10px}.preset-catalog{grid-template-columns:repeat(2,minmax(0,1fr));max-height:260px}.catalog-chip{min-height:40px;font-size:10px!important}.tools{grid-template-columns:repeat(5,minmax(0,1fr))}.tools button,.tools label{height:52px}.inspector #inspectorContent{display:block}.property-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{border-radius:14px}.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(22px)}}
+
+/* Effect Browser and mobile editing dock */
+.mobile-action-dock{display:none}
+.effect-browser-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);display:grid;place-items:center;padding:14px}
+.effect-browser-overlay[hidden],.add-drawer[hidden]{display:none}
+.effect-browser-sheet{width:min(900px,100%);height:min(92dvh,980px);overflow:auto;background:#090a0d;color:#eee;border:1px solid #333;border-radius:18px;box-shadow:0 25px 90px #000b}
+.effect-browser-head{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:15px;padding:13px 17px;background:rgba(10,11,14,.94);border-bottom:1px solid #282a30}
+.effect-browser-head b{flex:1;text-align:center;font-size:17px;font-weight:600}
+.effect-browser-head button{background:transparent;border:0;box-shadow:none;font-size:22px;color:#ddd;padding:5px 9px}
+.effect-search{display:block;padding:10px 16px}.effect-search input{width:100%;padding:12px 14px;background:#17191e;color:#fff;border:1px solid #333;border-radius:11px}
+.effect-usage-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 14px 16px}
+.effect-usage-row button{display:grid;gap:8px;justify-items:center;min-height:74px;background:transparent;border:0;box-shadow:none;color:#ddd;font-size:11px}.effect-usage-row button span{display:grid;place-items:center;width:50px;height:46px;border-radius:12px;background:linear-gradient(135deg,#292d39,#15171c);font-size:23px}
+.featured-effects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:4px 16px 18px}
+.effect-category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#111}
+.effect-category-grid button{min-height:90px;border:0;border-radius:0;background:linear-gradient(135deg,#23232b,#121419);color:#e4e4e8;font-size:14px;font-weight:700;text-shadow:0 2px 8px #000;box-shadow:inset 0 0 30px #0006}
+.effect-category-grid button:active{background:#393047}
+.effect-results-head{display:flex;justify-content:space-between;align-items:center;padding:15px 16px 8px;color:#ddd}
+.effect-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:8px 14px 22px}
+.effect-result-card{display:flex;align-items:stretch;gap:4px;min-width:0}
+.effect-result-apply{flex:1;display:grid;justify-items:start;gap:5px;min-width:0;text-align:left;padding:9px;background:#191b20;border:1px solid #2b2e35;border-radius:11px}
+.effect-thumb{display:grid;place-items:center;width:100%;height:58px;border-radius:8px;background:radial-gradient(circle at 50% 40%,#777 0,#37334a 38%,#15161c 75%);font-size:28px;color:#c5b7ff}
+.effect-result-apply b,.effect-result-apply small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.effect-result-apply b{font-size:11px}.effect-result-apply small{font-size:9px;color:#9a9ba5}
+.effect-fav{width:31px;align-self:start;background:transparent;border:0;box-shadow:none;color:#f3a4bd;font-size:18px}
+.effect-stack-list{display:grid;gap:5px;margin:8px 0}
+.effect-stack-row{display:grid;grid-template-columns:32px minmax(0,1fr) 28px 28px 28px;gap:4px;align-items:center;padding:6px;border:1px solid #363746;border-radius:9px;background:#11131a}
+.effect-stack-row b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.add-effect-button{width:100%;min-height:48px;margin-top:10px;background:#25262d!important;font-size:15px!important}
+.group-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:4px 0 12px}
+.group-tool-grid button{min-height:54px;font-size:11px;background:#20222a}
+.add-drawer{position:fixed;z-index:950;left:0;right:0;bottom:0;max-height:60dvh;overflow:auto;padding:14px 16px calc(18px + env(safe-area-inset-bottom));background:rgba(15,16,22,.97);border:1px solid #373844;border-radius:18px 18px 0 0;box-shadow:0 -16px 55px #0009;backdrop-filter:blur(24px)}
+.add-drawer header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.add-drawer header button{font-size:22px;background:transparent;border:0}
+#addDrawerContent{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#addDrawerContent button{min-height:54px}
+#addDrawerContent p{grid-column:1/-1;color:#aaa;font-size:12px}
+@media(max-width:620px){.mobile-action-dock{position:sticky;bottom:0;z-index:50;display:flex;gap:3px;overflow-x:auto;padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:rgba(10,11,15,.96);border-top:1px solid #30313a;backdrop-filter:blur(20px);scrollbar-width:none}.mobile-action-dock button{flex:0 0 68px;display:grid;justify-items:center;gap:4px;padding:6px 3px;background:transparent;border:0;box-shadow:none;color:#c7c7ce;font-size:9px;white-space:normal}.mobile-action-dock button span{font-size:22px}.effect-browser-overlay{padding:0}.effect-browser-sheet{height:100dvh;border-radius:0;border:0}.effect-results{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:7px}.effect-category-grid button{min-height:78px;font-size:12px}.effect-usage-row{gap:2px;padding-inline:7px}.effect-usage-row button{font-size:9px}.featured-effects{grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:8px}.group-tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.add-drawer{display:block}}
+@media(min-width:621px){.add-drawer{left:auto;right:18px;bottom:18px;width:min(420px,90vw);border-radius:16px}}
