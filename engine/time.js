@@ -1,0 +1,7 @@
+/** Deterministic frame/time utilities. Time is stored as integer frames at the project boundary. */
+export function normalizeRate(rate=30){const value=Number(rate)||30;const known={23.976:[24000,1001],29.97:[30000,1001],59.94:[60000,1001]};if(known[value])return {numerator:known[value][0],denominator:known[value][1]};return {numerator:Math.round(value*1000),denominator:1000};}
+export function secondsToFrame(seconds,rate=30){const r=normalizeRate(rate);return Math.round(Number(seconds||0)*r.numerator/r.denominator);}
+export function frameToSeconds(frame,rate=30){const r=normalizeRate(rate);return Number(frame||0)*r.denominator/r.numerator;}
+export function quantizeTime(seconds,rate=30){return frameToSeconds(secondsToFrame(seconds,rate),rate);}
+export function formatTimecode(frame,rate=30){const fps=Math.round(rate);const f=Math.max(0,Math.floor(frame));const ff=f%fps,total=Math.floor(f/fps),ss=total%60,mm=Math.floor(total/60)%60,hh=Math.floor(total/3600);return [hh,mm,ss,ff].map((n,i)=>String(n).padStart(i===0?2:2,"0")).join(":");}
+export function parseTimecode(value,rate=30){const p=String(value).trim().split(":").map(Number);if(p.some(n=>!Number.isFinite(n)))throw new Error("Invalid timecode");let frames;if(p.length===4)frames=((p[0]*3600+p[1]*60+p[2])*Math.round(rate))+p[3];else if(p.length===3)frames=(p[0]*3600+p[1]*60+p[2])*rate;else throw new Error("Use HH:MM:SS:FF or HH:MM:SS");return frames;}
