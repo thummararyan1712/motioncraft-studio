@@ -35,7 +35,7 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 
 ## Modular engine systems\n- [x] Safe allow-listed expression evaluator with math, interpolation and vector helpers\n- [x] Cubic Bezier graph sampling and keyframe ease/reverse utilities\n- [x] 2D parent transform composition integrated into layer rendering, anchor controls and basic perspective projection helpers\n- [x] CPU ImageData effects: exposure, levels, posterize, threshold, tint and vignette integrated into per-layer offscreen rendering\n- [x] Cancellable render queue scheduler (renderer/output integration planned)\n\n## Production workflow
 - [x] Basic audio layers and playback synchronization
-- [ ] Audio waveform display
+- [x] Audio waveform peak extraction and timeline display (mono peak overview; stereo channel separation remains planned)
 - [x] Per-clip start time and trim-in/trim-out controls
 - [x] Include audio tracks in browser MediaRecorder exports
 - [x] Cancellable frame-by-frame video render queue with progress and cancel control (browser MediaRecorder output; crash recovery remains planned)
