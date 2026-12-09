@@ -210,3 +210,13 @@ test("CPU pixel effects are available in the live per-layer renderer",()=>{
  assert.match(app,/posterize/);
  assert.match(app,/vignette/);
 });
+
+test("mask feather control and full blend-mode list are wired",()=>{
+ assert.match(app,/applyMaskAlpha\(pixels,l\.masks/);
+ assert.match(app,/Mask .* feather/);
+ assert.match(app,/BLEND_MODES\.map\(v=>\[v,BLEND_LABELS\[v\]\|\|v\]\)/);
+});
+test("layer parenting rejects self and descendant cycles",()=>{
+ assert.match(app,/function setLayerParent\(/);
+ assert.match(app,/ancestor===l\.id/);
+});
