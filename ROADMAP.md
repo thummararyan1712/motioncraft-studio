@@ -22,7 +22,7 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [x] Text motion presets: fade, slide-up, slide-left, slide-right, rise, pop, bounce, zoom, rotate-in, spin, drift and typewriter
 - [x] Playback speed-ramp modes: accelerate, decelerate, speed-up cut and slow motion
 - [x] Anchor point controls and direct vector point editing
-- [x] Basic rectangular and elliptical alpha clipping masks (feather and subtract compositing remain planned)
+- [x] Rectangular and elliptical alpha masks with add/union, intersect, subtract and disabled modes (feather remains planned)
 - [x] Canvas-supported blend mode selection and normalization (browser support varies)
 - [x] Per-layer effects stack: blur, brightness, contrast, saturation, grayscale, sepia, hue and shadow
 - [x] 14 one-click color/style looks: cinematic, dream, mono, vintage, neon, soft glow, warm, cool, crisp, noir, retro, vivid, teal/orange and faded film
