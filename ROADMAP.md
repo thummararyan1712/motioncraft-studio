@@ -54,5 +54,5 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [x] Add-effect stack with enable/disable, reorder and remove controls
 - [x] Mobile add dock for Shape, Media, Audio, Object/Element, Template, Freehand, Vector and Text entry points
 - [x] Inspector quick actions for Color & Fill, Border & Shadow, Blending & Opacity, Move & Transform, Edit Group, AMZ Tools and Effects
-- [ ] True freehand/vector path editing and group nesting
-- [ ] Real GPU shader effects, masks, keyframeable effect parameters and procedural 3D
+- [x] Freehand canvas strokes and editable point-based vector paths (open/closed paths, stroke/fill controls; point-handle editing remains planned)\n- [ ] Group nesting and group transform controls
+- [x] Category actions for animated warp, 2.5D depth-style motion, repeat copies, ellipse masks, opacity expressions, drift transforms and text reveals\n- [ ] Real GPU shader effects, full 3D scene renderer, keyframeable effect parameters and advanced procedural geometry
