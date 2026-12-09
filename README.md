@@ -8,7 +8,7 @@ MotionCraft Studio is an independent open-source experiment built around a simpl
 
 - 1920 × 1080 composition preview.
 - Text layers with automatic wrapping, adjustable line height, font family, weight, size and color; image, rectangle, ellipse and audio layers.
-- Text animation presets: fade, slide-up, slide-left, slide-right, rise, pop, bounce, zoom, rotate-in, spin, drift and typewriter.
+- Searchable preset browser with 120 procedural visual-effect looks and 100 motion/transition variations, built from the editor’s supported Canvas filter and transform primitives.\n- Text animation presets: fade, slide-up, slide-left, slide-right, rise, pop, bounce, zoom, rotate-in, spin, drift and typewriter.
 - Glassmorphism shape presets: frosted glass, neon glass and glass pill.
 - Per-layer visual effects: blur, brightness, contrast, saturation, grayscale, sepia, hue rotation and shadow, plus 14 one-click color/style looks.
 - Playback speed-ramp modes: accelerate, decelerate, speed-up cut and slow motion.
@@ -64,7 +64,7 @@ Projects are saved as JSON with the .motioncraft.json extension. Imported images
 
 ## Honest project status
 
-MotionCraft Studio is an early-stage prototype, not a replacement for a mature desktop compositor. Masks, keyframed effect parameters, advanced compositing, collaboration, a graph editor, a render queue and a guaranteed MP4 encoder are not implemented yet. Current presets are starter effects rather than a full After Effects-equivalent plugin system. Audio layers, basic playback synchronization and audio-inclusive browser video export are implemented. Output still depends on browser MediaRecorder and AudioContext support. Undo/redo, draggable keyframe retiming and embedded image data in project saves are implemented, but need broader browser/device testing. See ROADMAP.md.
+MotionCraft Studio is an early-stage prototype, not a replacement for a mature desktop compositor. Masks, keyframed effect parameters, advanced compositing, collaboration, a graph editor, a render queue and a guaranteed MP4 encoder are not implemented yet. The 220-item preset browser is a set of procedural variations using the supported Canvas filter and transform primitives; it is not a collection of proprietary After Effects, After Motion Z+ or CapCut plugins. True layer masks, keyframed effect parameters, complex transition compositing and GPU-accelerated effects remain future work. Audio layers, basic playback synchronization and audio-inclusive browser video export are implemented. Output still depends on browser MediaRecorder and AudioContext support. Undo/redo, draggable keyframe retiming and embedded image data in project saves are implemented, but need broader browser/device testing. See ROADMAP.md.
 
 ## Release verification checklist
 
