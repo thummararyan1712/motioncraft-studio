@@ -7,11 +7,11 @@ MotionCraft Studio is an independent open-source experiment built around a simpl
 ## Current features
 
 - 1920 × 1080 composition preview.
-- Text, image, rectangle, ellipse and basic audio layers.
+- Text layers with automatic wrapping, adjustable line height, font family, weight, size and color; image, rectangle, ellipse and audio layers.
 - Multiple layers with visibility, selection, duplication and deletion.
 - Position, scale, rotation and opacity keyframes.
 - Per-keyframe linear, ease-in, ease-out and ease-in-out easing controls.
-- Timeline playhead, playback, duration and frame-rate controls.
+- Timeline playhead, playback, duration and frame-rate controls.\n- Audio clip start offsets, trim-in/trim-out and volume controls.
 - Drag keyframes along the timeline to retime them.
 - Undo and redo for layer, property and timeline edits.
 - Directly drag layers in the composition preview.
