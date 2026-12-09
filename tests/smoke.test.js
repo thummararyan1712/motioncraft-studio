@@ -65,3 +65,17 @@ test("responsive breakpoints are defined", () => {
   assert.match(styles, /@media\(max-width:950px\)/);
   assert.match(styles, /@media\(max-width:620px\)/);
 });
+
+test("text motion, effect stack, glass presets and speed ramp controls are available", () => {
+  for (const preset of ["fade", "slide-up", "pop", "bounce", "zoom", "typewriter"]) assert.ok(html.includes(`data-text-preset="${preset}"`));
+  for (const preset of ["frosted", "neon", "pill"]) assert.ok(html.includes(`data-glass-preset="${preset}"`));
+  assert.match(app, /function applyEffectPreset\(/);
+  assert.match(app, /function playbackRate\(/);
+  assert.match(app, /speedRampSelect/);
+  assert.match(app, /EFFECTS STACK/);
+});
+
+test("timeline playhead has a positioned inner container to prevent preview line drift", () => {
+  assert.match(html, /id="timelineInner"/);
+  assert.match(styles, /#timelineInner\{min-width:560px;position:relative/);
+});
