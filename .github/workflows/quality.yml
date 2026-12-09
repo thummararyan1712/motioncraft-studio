@@ -1,0 +1,16 @@
+name: Quality checks
+
+on:
+  push:
+    branches: [main, feature/editor-upgrade]
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: node --check app.js
