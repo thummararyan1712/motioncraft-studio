@@ -221,3 +221,12 @@ test("layer parenting rejects self and descendant cycles",()=>{
  assert.match(app,/function setLayerParent\(/);
  assert.match(app,/ancestor===l\.id/);
 });
+
+test("video export uses the cancellable render queue and exposes progress controls",()=>{
+ assert.match(app,/new RenderQueue\(\)/);
+ assert.match(app,/exportQueue\.run\(/);
+ assert.match(app,/exportQueue\.cancel\(\)/);
+ assert.match(app,/cancelRenderBtn/);
+ assert.match(app,/Rendering /);
+ assert.ok(html.includes('id="cancelRenderBtn"'));
+});
