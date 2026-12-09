@@ -19,12 +19,12 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 ## Motion and compositing
 - [x] Per-keyframe easing selection (linear, ease-in, ease-out, ease-in-out)
 - [ ] Graph editor
-- [x] Text motion presets: fade, slide-up, pop, bounce, zoom, rotate-in and typewriter
+- [x] Text motion presets: fade, slide-up, slide-left, slide-right, rise, pop, bounce, zoom, rotate-in, spin, drift and typewriter
 - [x] Playback speed-ramp modes: accelerate, decelerate, speed-up cut and slow motion
 - [ ] Anchor point controls
 - [ ] Masks and clipping paths
 - [ ] More blend modes with consistent cross-browser output
-- [x] Per-layer effects stack: blur, brightness, contrast, saturation, grayscale, sepia, hue and shadow
+- [x] Per-layer effects stack: blur, brightness, contrast, saturation, grayscale, sepia, hue and shadow\n- [x] 14 one-click color/style looks: cinematic, dream, mono, vintage, neon, soft glow, warm, cool, crisp, noir, retro, vivid, teal/orange and faded film
 - [x] Glassmorphism shape presets (frosted, neon and pill)
 - [ ] Advanced effects stack with masks, keyframed parameters and GPU acceleration
 
