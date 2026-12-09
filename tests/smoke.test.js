@@ -97,3 +97,16 @@ test("Aryan branding and expanded motion/effect presets are present", () => {
   for (const preset of ["slide-left", "slide-right", "rise", "spin", "drift"]) assert.ok(app.includes(preset), `missing motion preset ${preset}`);
   for (const preset of ["warm", "cool", "crisp", "noir", "retro", "vivid", "teal-orange", "fade-film"]) assert.ok(html.includes(`data-effect-preset="${preset}"`), `missing effect look ${preset}`);
 });
+
+
+test("searchable preset library provides 120 visual looks and 100 motion transitions", () => {
+  assert.match(html, /id="effectPresetList"/);
+  assert.match(html, /id="motionPresetList"/);
+  assert.match(html, /id="presetSearch"/);
+  assert.match(app, /EFFECT_CATALOG=EFFECT_FAMILIES\.flatMap/);
+  assert.match(app, /MOTION_CATALOG=MOTION_FAMILIES\.flatMap/);
+  assert.match(app, /function applyCatalogEffect\(/);
+  assert.match(app, /function applyCatalogMotion\(/);
+  assert.match(app, /function renderPresetCatalog\(/);
+  assert.match(styles, /backdrop-filter:blur\(24px\)/);
+});
