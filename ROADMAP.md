@@ -26,7 +26,7 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [ ] More blend modes with consistent cross-browser output
 - [x] Per-layer effects stack: blur, brightness, contrast, saturation, grayscale, sepia, hue and shadow\n- [x] 14 one-click color/style looks: cinematic, dream, mono, vintage, neon, soft glow, warm, cool, crisp, noir, retro, vivid, teal/orange and faded film
 - [x] Glassmorphism shape presets (frosted, neon and pill)
-- [ ] Advanced effects stack with masks, keyframed parameters and GPU acceleration
+- [ ] Advanced effects stack with masks, keyframed parameters and GPU acceleration\n- [x] Searchable library of 120 procedural visual-effect looks and 100 motion/transition variations (built from the editor’s supported Canvas filters and motion primitives)
 
 ## Production workflow
 - [x] Basic audio layers and playback synchronization
