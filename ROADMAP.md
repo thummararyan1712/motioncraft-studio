@@ -12,7 +12,7 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [x] Browser-native video recording when supported
 - [x] Select and drag individual keyframes to retime them
 - [x] Undo and redo history
-- [x] Embed image data in saved JSON project files
+- [x] Embed image and audio data in saved JSON project files
 - [ ] Better text wrapping and font loading controls
 
 ## Motion and compositing
