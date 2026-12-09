@@ -19,10 +19,14 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 ## Motion and compositing
 - [x] Per-keyframe easing selection (linear, ease-in, ease-out, ease-in-out)
 - [ ] Graph editor
+- [x] Text motion presets: fade, slide-up, pop, bounce, zoom, rotate-in and typewriter
+- [x] Playback speed-ramp modes: accelerate, decelerate, speed-up cut and slow motion
 - [ ] Anchor point controls
 - [ ] Masks and clipping paths
 - [ ] More blend modes with consistent cross-browser output
-- [ ] Effects stack and color adjustments
+- [x] Per-layer effects stack: blur, brightness, contrast, saturation, grayscale, sepia, hue and shadow
+- [x] Glassmorphism shape presets (frosted, neon and pill)
+- [ ] Advanced effects stack with masks, keyframed parameters and GPU acceleration
 
 ## Production workflow
 - [x] Basic audio layers and playback synchronization
@@ -32,6 +36,7 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [ ] Render queue with progress, cancel and recovery
 - [ ] Export presets and quality controls
 - [ ] Automated browser tests and performance benchmarks
+- [x] Fix timeline playhead positioning by anchoring it to the timeline inner canvas
 - [ ] Accessibility and keyboard navigation audit
 
 ## Community
