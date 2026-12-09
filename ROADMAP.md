@@ -16,7 +16,8 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 - [ ] Better text wrapping and font loading controls
 
 ## Motion and compositing
-- [ ] Per-property easing controls and graph editor
+- [x] Per-keyframe easing selection (linear, ease-in, ease-out, ease-in-out)
+- [ ] Graph editor
 - [ ] Anchor point controls
 - [ ] Masks and clipping paths
 - [ ] More blend modes with consistent cross-browser output
@@ -24,7 +25,8 @@ This roadmap separates implemented behavior from planned work. A checkbox is mar
 
 ## Production workflow
 - [x] Basic audio layers and playback synchronization
-- [ ] Audio waveform display and per-clip trim controls\n- [ ] Include audio tracks in rendered video exports
+- [ ] Audio waveform display and per-clip trim controls
+- [ ] Include audio tracks in rendered video exports
 - [ ] Render queue with progress, cancel and recovery
 - [ ] Export presets and quality controls
 - [ ] Automated browser tests and performance benchmarks
