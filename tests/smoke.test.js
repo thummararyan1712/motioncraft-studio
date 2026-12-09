@@ -30,6 +30,11 @@ test("the timeline supports draggable keyframes and history controls", () => {
   assert.match(app, /function redo\(/);
 });
 
+test("PWA manifest and offline worker are linked", () => {
+  assert.match(html, /manifest\.webmanifest/);
+  assert.match(readFileSync(new URL("../sw.js", import.meta.url), "utf8"), /addAll/);
+});
+
 test("responsive breakpoints are defined", () => {
   assert.match(styles, /@media\(max-width:950px\)/);
   assert.match(styles, /@media\(max-width:620px\)/);
