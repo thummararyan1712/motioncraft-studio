@@ -239,3 +239,5 @@ canvas{box-shadow:0 10px 28px #0009,0 0 0 1px #ffffff1a}
 #cancelRenderBtn{border-color:rgba(255,110,130,.45);color:#ff9eaa}#cancelRenderBtn[hidden]{display:none}
 
 .audio-waveform{position:absolute;top:3px;width:calc(100% - 120px);height:24px;opacity:.78;pointer-events:none;z-index:1}.track:has(.audio-waveform){background-color:#202638}
+
+#scene3dCanvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#11131a;border:1px solid #343844;border-radius:6px;touch-action:pan-y}.advanced-buttons{display:flex;flex-wrap:wrap;gap:6px}.advanced-panel small{display:block;color:#858b99;font-size:10px;margin-top:7px}.audio-waveform{height:24px;pointer-events:none}
