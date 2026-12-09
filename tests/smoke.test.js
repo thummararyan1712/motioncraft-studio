@@ -110,3 +110,24 @@ test("searchable preset library provides 120 visual looks and 100 motion transit
   assert.match(app, /function renderPresetCatalog\(/);
   assert.match(styles, /backdrop-filter:blur\(24px\)/);
 });
+
+test("expanded effect, color-correction and transition galleries exceed 500 presets", () => {
+  assert.match(html, /id="ccPresetList"/);
+  assert.match(html, /id="customPresetList"/);
+  assert.match(app, /CC_CATALOG=/);
+  assert.match(app, /EFFECT_CATALOG=/);
+  assert.match(app, /MOTION_CATALOG=/);
+  assert.match(app, /720\+ PRESETS/);
+});
+test("text animation supports whole block, line, word and letter scopes with custom stagger", () => {
+  assert.match(app, /animationScope/);
+  assert.match(app, /drawTextUnits/);
+  assert.match(app, /animationStagger/);
+  assert.match(app, /Per letter/);
+  assert.match(app, /Per word/);
+});
+test("users can save and reapply custom effect looks", () => {
+  assert.match(app, /function saveCustomLook\(/);
+  assert.match(app, /motioncraft-custom-looks/);
+  assert.match(app, /renderCustomLooks/);
+});
