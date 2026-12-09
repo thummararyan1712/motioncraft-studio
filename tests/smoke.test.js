@@ -8,13 +8,13 @@ const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 
 test("every statically queried editor element exists in the HTML", () => {
   const ids = [...app.matchAll(/\$\("#([A-Za-z][A-Za-z0-9_-]*)"\)/g)].map(m => m[1]);
-  const missing = [...new Set(ids)].filter(id => !new RegExp(`\\\\bid=["']${id}["']`).test(html));
+  const missing = [...new Set(ids)].filter(id => !html.includes(`id="${id}"`));
   assert.deepEqual(missing, []);
 });
 
 test("the editor exposes the core composition, layer, timeline and export controls", () => {
   for (const id of ["stage", "layersList", "inspectorContent", "trackRows", "addKeyBtn", "undoBtn", "redoBtn", "saveBtn", "loadBtn", "pngBtn", "videoBtn", "audioInput"]) {
-    assert.match(html, new RegExp(`\\\\bid=["']${id}["']`), `missing #${id}`);
+    assert.ok(html.includes(`id="${id}"`), `missing #${id}`);
   }
 });
 
