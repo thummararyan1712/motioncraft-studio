@@ -85,7 +85,7 @@ test("text preset click starts a visible preview and the service worker refreshe
   assert.match(app, /function applyTextPreset\(name\)[\s\S]*?S\.time=0[\s\S]*?play\(\)/);
   assert.match(app, /exportQueue\.run\(/);
   const worker = readFileSync(new URL("../sw.js", import.meta.url), "utf8");
-  assert.match(worker, /motioncraft-shell-v4/);
+  assert.match(worker, /motioncraft-shell-v5/);
   assert.match(worker, /const isAppAsset=/);
   assert.match(worker, /fetch\(event\.request\)\.then/);
 });
