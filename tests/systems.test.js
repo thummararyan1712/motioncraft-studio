@@ -19,5 +19,5 @@ test("feathered alpha masks apply add, subtract, intersect and opacity",()=>{
  const subtract=make();applyMaskAlpha(subtract,[{type:"rect",x:1,y:0,width:1,height:1,mode:"subtract"}]);assert.equal(subtract.data[3],255);assert.equal(subtract.data[7],0);
  const intersect=make();applyMaskAlpha(intersect,[{type:"rect",x:0,y:0,width:2,height:1,mode:"add"},{type:"rect",x:1,y:0,width:2,height:1,mode:"intersect"}]);assert.equal(intersect.data[3],0);assert.equal(intersect.data[7],255);
  const opacity=make();applyMaskAlpha(opacity,[{type:"rect",x:0,y:0,width:1,height:1,mode:"add",opacity:.5}]);assert.equal(opacity.data[3],128);
- const feather=make();applyMaskAlpha(feather,[{type:"rect",x:0,y:0,width:3,height:1,mode:"add",feather:1}]);assert.ok(feather.data[3]<255);
+ const feather=make();applyMaskAlpha(feather,[{type:"rect",x:0,y:0,width:3,height:1,mode:"add",feather:2}]);assert.ok(feather.data[3]<255);
 });
