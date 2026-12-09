@@ -61,6 +61,21 @@ Projects are saved as JSON with the .motioncraft.json extension. Imported images
 
 MotionCraft Studio is an early-stage prototype, not a replacement for a mature desktop compositor. Masks, advanced effects, collaboration, a graph editor, a render queue and a guaranteed MP4 encoder are not implemented yet. Audio layers, basic playback synchronization and audio-inclusive browser video export are implemented. Output still depends on browser MediaRecorder and AudioContext support. Undo/redo, draggable keyframe retiming and embedded image data in project saves are implemented, but need broader browser/device testing. See ROADMAP.md.
 
+## Release verification checklist
+
+Before describing a build as production-ready, verify it in a real browser:
+
+- [ ] Create, rename, hide, duplicate and delete text, image and shape layers.
+- [ ] Add multiple keyframes, change easing, retime keys and test undo/redo.
+- [ ] Save a project, reload the page, reopen it and confirm imported images remain visible.
+- [ ] Import an audio file, preview playback, change its volume and save/reopen the project.
+- [ ] Record a short video and verify audio/video synchronization in the exported file.
+- [ ] Confirm the actual output container and codec; browser recording may produce WebM rather than MP4.
+- [ ] Test the editor on a narrow mobile screen and on a desktop browser.
+- [ ] Check the browser console for errors and test offline reload after the first successful online visit.
+
+These are manual acceptance checks, not claims that every device/browser combination has already been tested. Do not use large or private media in public issue reports.
+
 ## Contributing
 
 Bug reports, thoughtful feature requests, documentation improvements and code contributions are welcome. Please include the browser/device used and clear reproduction steps. Read CONTRIBUTING.md before opening a pull request.
