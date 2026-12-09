@@ -8,13 +8,13 @@ const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 
 test("every statically queried editor element exists in the HTML", () => {
   const ids = [...app.matchAll(/\$\("#([A-Za-z][A-Za-z0-9_-]*)"\)/g)].map(m => m[1]);
-  const missing = [...new Set(ids)].filter(id => !new RegExp(`\\bbid=["']${id}["']`.replace("bbid", "bid")).test(html));
+  const missing = [...new Set(ids)].filter(id => !new RegExp(`\\\\bid=["']${id}["']`).test(html));
   assert.deepEqual(missing, []);
 });
 
 test("the editor exposes the core composition, layer, timeline and export controls", () => {
   for (const id of ["stage", "layersList", "inspectorContent", "trackRows", "addKeyBtn", "undoBtn", "redoBtn", "saveBtn", "loadBtn", "pngBtn", "videoBtn", "audioInput"]) {
-    assert.match(html, new RegExp(`\\bid=["']${id}["']`), `missing #${id}`);
+    assert.match(html, new RegExp(`\\\\bid=["']${id}["']`), `missing #${id}`);
   }
 });
 
@@ -26,8 +26,10 @@ test("the project format and portable media save path are present", () => {
 
 test("audio import, playback synchronization and easing controls exist", () => {
   assert.match(app, /function addAudio\(/);
-  assert.match(app, /function syncAudio\(/);\n  assert.match(app, /createMediaStreamDestination/);\n  assert.match(app, /graph.gain.connect\(destination\)/);
+  assert.match(app, /function syncAudio\(/);
   assert.match(app, /selectField\("Easing"/);
+  assert.match(app, /createMediaStreamDestination/);
+  assert.match(app, /graph\.gain\.connect\(destination\)/);
 });
 
 test("the starter project is valid and uses the supported project format", () => {
