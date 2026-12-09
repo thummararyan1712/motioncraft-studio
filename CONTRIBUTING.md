@@ -1,27 +1,34 @@
-# Contributing
+# Contributing to MotionCraft Studio
 
-Thanks for considering a contribution to MotionCraft Studio!
+Thanks for taking the time to improve this project. Clear bug reports and documentation are as welcome as code contributions.
 
-## Development setup
+## Before opening an issue
 
-This prototype uses plain HTML, CSS, and JavaScript. There is no build step or package installation.
+- Search existing issues to avoid duplicates.
+- Include your browser name/version, operating system and device class.
+- Describe what you expected and what happened instead.
+- For visual bugs, attach a screenshot or a small project file with private content removed.
 
-1. Fork the repository.
-2. Clone your fork.
-3. Open `index.html` in a modern browser, or serve the folder with a local static HTTP server.
-4. Create a focused branch for your change.
-5. Test the change in desktop and mobile viewport sizes.
-6. Open a pull request describing what changed and how you tested it.
+## Development
 
-## Contribution guidelines
+The current application uses dependency-free HTML, CSS and JavaScript.
 
-- Keep changes small and focused.
-- Preserve mobile usability and keyboard accessibility.
-- Use clear names and readable functions.
-- Do not commit credentials, private files, or personal information.
-- Include screenshots for significant visual changes.
-- Be respectful and constructive in issues and reviews.
+1. Fork the repository and create a focused branch.
+2. Make the smallest coherent change that addresses the issue.
+3. Run the app from a local HTTP server and test in a current Chromium browser.
+4. Check desktop and mobile viewport widths.
+5. Verify project save/open and PNG/video export if your change touches those paths.
+6. Open a pull request with a summary, testing notes and screenshots where useful.
 
-## Current project scope
+## Code guidelines
 
-This is an early prototype. PNG frame export is implemented; MP4 rendering, audio, project persistence, and advanced animation controls are not yet implemented. Please describe new capabilities accurately in documentation and pull requests.
+- Keep the app usable without a build system.
+- Prefer small functions and descriptive names.
+- Do not add analytics, trackers, credentials or remote asset dependencies without discussion.
+- Do not claim browser support that has not been tested.
+- Keep documentation aligned with shipped behavior.
+- Respect user privacy: project contents should remain local unless a feature explicitly explains otherwise.
+
+## Project scope
+
+MotionCraft Studio is an early-stage project. Please discuss large architectural changes before investing significant work. See ROADMAP.md for planned work.
